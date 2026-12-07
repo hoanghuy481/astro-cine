@@ -19,7 +19,7 @@ Yêu cầu Node >= 22.
 - Stream `url`: phát trực tiếp. Stream `infoHash`: server (`server/index.js`) tải torrent bằng WebTorrent và phát lại qua HTTP Range tại `/api/stream`.
 - Add-on và lịch sử (kèm vị trí đang xem) lưu trong localStorage.
 - Phím tắt: Space, ←/→ (±10 giây), M (tắt tiếng), F (toàn màn hình).
-- Nút CC trên thanh điều khiển cho phép chọn hoặc tắt phụ đề, ưu tiên tiếng Việt; nút bên cạnh chỉnh chữ và nền. Phụ đề cần add-on hỗ trợ và URL cho phép trình duyệt tải.
+- Nút CC trên thanh điều khiển cho phép chọn hoặc tắt phụ đề, ưu tiên tiếng Việt; nút bên cạnh chỉnh chữ và nền. Ký hiệu `\n` hoặc `\N` trong nội dung phụ đề được hiển thị thành xuống dòng. Phụ đề cần add-on hỗ trợ và URL cho phép trình duyệt tải.
 
 ## Docker
 

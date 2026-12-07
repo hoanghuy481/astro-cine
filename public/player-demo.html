@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astro Cine - Player Demo with CC Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom right, #0f172a, #1e1b4b);
+            color: #e0e7ff;
+            font-family: 'Figtree', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        
+        h1 {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle-controls-demo {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+        }
+        
+        .demo-section {
+            margin-bottom: 25px;
+        }
+        
+        .demo-section h3 {
+            color: #a78bfa;
+            margin-bottom: 12px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 3px solid #a855f7;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .feature-list li strong {
+            color: #a78bfa;
+        }
+        
+        .controls-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .control-item {
+            padding: 15px;
+            background: rgba(30, 27, 75, 0.6);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 6px;
+        }
+        
+        .control-item label {
+            display: block;
+            font-size: 12px;
+            color: #c4b5fd;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .control-item input[type="range"] {
+            width: 100%;
+            height: 4px;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+            accent-color: #a855f7;
+        }
+        
+        .control-item input[type="color"] {
+            width: 100%;
+            height: 40px;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .control-item select {
+            width: 100%;
+            padding: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: #e0e7ff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: 4px;
+        }
+        
+        .checkbox-wrapper input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #a855f7;
+        }
+        
+        .preview-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 6px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-demo {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .dropdown-demo button {
+            width: 100%;
+            padding: 10px 15px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .dropdown-demo button:hover {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+            transform: translateY(-1px);
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 8px;
+            background: rgba(30, 27, 75, 0.95);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .dropdown-menu.active {
+            display: block;
+        }
+        
+        .dropdown-header {
+            padding: 12px 15px;
+            font-size: 12px;
+            color: #a78bfa;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        
+        .dropdown-item {
+            padding: 12px 15px;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            color: #c4b5fd;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-item:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-left-color: #a855f7;
+            color: #e0e7ff;
+        }
+        
+        .dropdown-item.active {
+            background: rgba(168, 85, 247, 0.2);
+            border-left-color: #a855f7;
+            color: #c4b5fd;
+            font-weight: 600;
+        }
+        
+        .dropdown-lang {
+            font-size: 11px;
+            color: rgba(168, 85, 247, 0.6);
+            margin-top: 4px;
+        }
+        
+        .info-box {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(99, 102, 241, 0.05);
+            border-left: 4px solid #a855f7;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .controls-demo {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Astro Cine Player - CC & Subtitle Settings Demo</h1>
+            <p>Các tính năng mới cho phụ đề và bộ chỉnh sửa tùy chỉnh</p>
+        </header>
+
+        <div class="subtitle-controls-demo">
+            <!-- Section 1: CC Dropdown Button -->
+            <div class="demo-section">
+                <h3>✨ Nút CC Mới - Dropdown Menu</h3>
+                <ul class="feature-list">
+                    <li><strong>Sắp xếp theo ngôn ngữ:</strong> Tiếng Việt được ưu tiên hiển thị trên cùng</li>
+                    <li><strong>Mặc định:</strong> Chọn tự động phụ đề đầu tiên (thường là Tiếng Việt)</li>
+                    <li><strong>Dropdown Menu:</strong> Bấm nút CC để mở/đóng danh sách, không còn hiện tất cả</li>
+                    <li><strong>Chi tiết:</strong> Hiển thị mã ngôn ngữ (VI, EN, FR...) ở phía dưới tên phụ đề</li>
+                </ul>
+                
+                <div class="dropdown-demo" style="margin-top: 15px;">
+                    <button onclick="toggleSubtitleMenu()">▶️ CC - Hiển thị Dropdown Demo</button>
+                    <div id="subtitleMenu" class="dropdown-menu">
+                        <div class="dropdown-header">Phụ đề</div>
+                        <button class="dropdown-item" onclick="selectSubtitle('off')">
+                            Tắt phụ đề
+                        </button>
+                        <button class="dropdown-item active" onclick="selectSubtitle('vi')">
+                            <div>Vietnamese (Việt Nam)</div>
+                            <div class="dropdown-lang">VI</div>
+                        </button>
+                        <button class="dropdown-item" onclick="selectSubtitle('en')">
+                            <div>English</div>
+                            <div class="dropdown-lang">EN</div>
+                        </button>
+                        <button class="dropdown-item" onclick="selectSubtitle('es')">
+                            <div>Spanish (Español)</div>
+                            <div class="dropdown-lang">ES</div>
+                        </button>
+                        <button class="dropdown-item" onclick="selectSubtitle('fr')">
+                            <div>French (Français)</div>
+                            <div class="dropdown-lang">FR</div>
+                        </button>
+                        <button class="dropdown-item" onclick="selectSubtitle('ja')">
+                            <div>Japanese (日本語)</div>
+                            <div class="dropdown-lang">JA</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Subtitle Settings -->
+            <div class="demo-section">
+                <h3>⚙️ Cài Đặt Tùy Chỉnh Phụ Đề</h3>
+                <ul class="feature-list">
+                    <li><strong>Kích thước chữ:</strong> Điều chỉnh từ 10px đến 40px</li>
+                    <li><strong>Font chữ:</strong> Chọn từ Arial, Verdana, Courier New, Times New Roman, Georgia</li>
+                    <li><strong>Màu chữ:</strong> Chọn màu tùy ý + nhập mã HEX</li>
+                    <li><strong>Màu nền:</strong> Tùy chỉnh nền phụ đề</li>
+                    <li><strong>Độ trong suốt:</strong> Điều chỉnh độ mờ nền từ 0% đến 100%</li>
+                    <li><strong>Viền chữ:</strong> Thêm viền để chữ nổi hơn trên nền</li>
+                </ul>
+                
+                <div class="controls-demo">
+                    <div class="control-item">
+                        <label for="fontSize">📏 Kích thước chữ</label>
+                        <input type="range" id="fontSize" min="10" max="40" value="18" oninput="updatePreview()">
+                        <span id="fontSizeValue" style="font-size: 12px; color: #a78bfa; margin-top: 4px; display: block;">18px</span>
+                    </div>
+                    
+                    <div class="control-item">
+                        <label for="fontFamily">🔤 Font chữ</label>
+                        <select id="fontFamily" onchange="updatePreview()">
+                            <option>Arial</option>
+                            <option>Verdana</option>
+                            <option>Courier New</option>
+                            <option>Times New Roman</option>
+                            <option>Georgia</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-item">
+                        <label for="fontColor">🎨 Màu chữ</label>
+                        <input type="color" id="fontColor" value="#ffffff" oninput="updatePreview()">
+                        <input type="text" value="#ffffff" readonly style="margin-top: 4px; padding: 4px; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 4px; color: #e0e7ff; font-size: 12px;">
+                    </div>
+                    
+                    <div class="control-item">
+                        <label for="bgColor">🎭 Màu nền</label>
+                        <input type="color" id="bgColor" value="#000000" oninput="updatePreview()">
+                        <input type="text" value="#000000" readonly style="margin-top: 4px; padding: 4px; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 4px; color: #e0e7ff; font-size: 12px;">
+                    </div>
+                    
+                    <div class="control-item">
+                        <label for="bgOpacity">💫 Độ trong suốt nền</label>
+                        <input type="range" id="bgOpacity" min="0" max="1" step="0.1" value="0.8" oninput="updatePreview()">
+                        <span id="bgOpacityValue" style="font-size: 12px; color: #a78bfa; margin-top: 4px; display: block;">80%</span>
+                    </div>
+                    
+                    <div class="control-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="textStroke" oninput="updatePreview()">
+                            <label for="textStroke">✏️ Thêm viền chữ</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Preview -->
+            <div class="demo-section">
+                <h3>👀 Xem Trước (Preview)</h3>
+                <div class="preview-box" id="previewBox">
+                    Đây là mẫu phụ đề của bạn
+                </div>
+            </div>
+
+            <!-- Section 4: Info -->
+            <div class="info-box">
+                <strong>💡 Hướng dẫn sử dụng:</strong><br>
+                • Nhấp nút <strong>CC</strong> trên thanh điều khiển phát để mở dropdown phụ đề<br>
+                • Tiếng Việt được ưu tiên và tự động chọn khi load video<br>
+                • Nhấp nút <strong>⚙️</strong> cạnh CC để mở cài đặt tùy chỉnh phụ đề<br>
+                • Điều chỉnh các tùy chọn để phù hợp với sở thích của bạn<br>
+                • Các cài đặt được áp dụng ngay lập tức trên trình chiếu
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubtitleMenu() {
+            const menu = document.getElementById('subtitleMenu');
+            menu.classList.toggle('active');
+        }
+
+        function selectSubtitle(lang) {
+            const items = document.querySelectorAll('.dropdown-item');
+            items.forEach(item => item.classList.remove('active'));
+            event.target.closest('.dropdown-item').classList.add('active');
+        }
+
+        function updatePreview() {
+            const fontSize = document.getElementById('fontSize').value;
+            const fontFamily = document.getElementById('fontFamily').value;
+            const fontColor = document.getElementById('fontColor').value;
+            const bgColor = document.getElementById('bgColor').value;
+            const bgOpacity = document.getElementById('bgOpacity').value;
+            const textStroke = document.getElementById('textStroke').checked;
+            
+            const previewBox = document.getElementById('previewBox');
+            
+            previewBox.style.fontSize = fontSize + 'px';
+            previewBox.style.fontFamily = fontFamily;
+            previewBox.style.color = fontColor;
+            previewBox.style.backgroundColor = bgColor;
+            previewBox.style.opacity = bgOpacity;
+            
+            if (textStroke) {
+                previewBox.style.textShadow = `-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000`;
+            } else {
+                previewBox.style.textShadow = 'none';
+            }
+            
+            // Update value displays
+            document.getElementById('fontSizeValue').textContent = fontSize + 'px';
+            document.getElementById('bgOpacityValue').textContent = Math.round(bgOpacity * 100) + '%';
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.dropdown-demo');
+            if (!dropdown.contains(event.target)) {
+                document.getElementById('subtitleMenu').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

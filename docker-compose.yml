@@ -1,0 +1,15 @@
+services:
+  cine:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+      - "6881:6881"
+      - "6881:6881/udp"
+    environment:
+      IDLE_MINUTES: 30
+    volumes:
+      - cine-data:/data
+
+volumes:
+  cine-data:

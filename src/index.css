@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #15171e;
+  --color-panel: #1e2129;
+  --color-line: #2f3441;
+  --color-paper: #ebe7df;
+  --color-mute: #9097a6;
+  --color-lamp: #f0b44c;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 2px;
+}
+
+.cine-art-player .art-subtitle-line {
+  background-color: var(--cine-subtitle-background, #000000cc);
+}
