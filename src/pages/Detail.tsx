@@ -113,31 +113,29 @@ export default function Detail() {
   if (!meta) return null
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Hero Banner */}
-      <div className="relative -mx-4 sm:rounded-xl overflow-hidden h-48 sm:h-72 bg-gradient-to-b from-purple-500/20 to-transparent">
-        {meta.poster && (
+      <div className="relative flex min-h-72 items-end overflow-hidden rounded-2xl bg-[#1a1b26] sm:min-h-[420px]">
+        {(meta.background || meta.poster) && (
           <>
             <img
-              src={meta.poster}
-              alt={meta.name}
-              className="w-full h-full object-cover opacity-30 blur-sm"
+              src={meta.background || meta.poster}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+            <div className="featured-shade absolute inset-0"></div>
           </>
         )}
-        <div className="absolute bottom-6 left-6 right-6 flex gap-4 items-end">
+        <div className="relative flex w-full items-end gap-5 p-6 sm:p-10">
+          {meta.poster && <img src={meta.poster} alt="" className="hidden w-36 shrink-0 rounded-lg shadow-xl sm:block lg:w-44" />}
           <div className="flex-1">
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">{meta.name}</h1>
-            <div className="flex flex-wrap gap-2 text-sm text-purple-300/80">
-              {meta.releaseInfo && <span>{meta.releaseInfo}</span>}
-              {meta.runtime && <span>•</span>}
-              {meta.runtime && <span>{meta.runtime}</span>}
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-purple-300">Astro Cine</p>
+            <h1 className="mb-4 text-3xl font-bold text-white sm:text-5xl">{meta.name}</h1>
+            <div className="flex flex-wrap gap-2 text-xs text-slate-200">
+              {meta.releaseInfo && <span className="rounded-full border border-white/30 px-3 py-1">{meta.releaseInfo}</span>}
+              {meta.runtime && <span className="rounded-full border border-white/30 px-3 py-1">{meta.runtime}</span>}
               {meta.genres && meta.genres.length > 0 && (
-                <>
-                  <span>•</span>
-                  <span>{meta.genres.slice(0, 2).join(', ')}</span>
-                </>
+                <span className="rounded-full bg-white/10 px-3 py-1">{meta.genres.slice(0, 2).join(', ')}</span>
               )}
             </div>
           </div>
@@ -146,7 +144,7 @@ export default function Detail() {
 
       {/* Description */}
       {meta.description && (
-        <div className="text-purple-200/80 leading-relaxed max-w-3xl">
+        <div className="max-w-3xl text-sm leading-7 text-slate-300 sm:text-base">
           {meta.description}
         </div>
       )}
@@ -154,7 +152,7 @@ export default function Detail() {
       {/* Player */}
       {cacheError && <p role="alert" className="rounded border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">{cacheError}</p>}
       {chosen?.videoId === videoId && (
-        <div className="rounded-lg overflow-hidden border border-purple-500/20 bg-black">
+        <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
           <ArtPlayer
             key={chosen.src}
             src={chosen.src}
@@ -166,8 +164,8 @@ export default function Detail() {
             audioFix={audioFix}
           />
           {chosen.src.startsWith('/api/stream') && (
-            <div className="flex flex-wrap items-center gap-3 p-3 text-sm text-purple-200">
-              <button type="button" onClick={() => setAudioFix(!audioFix)} className="rounded border border-purple-500/50 px-3 py-2 hover:bg-purple-500/20">
+            <div className="flex flex-wrap items-center gap-3 p-3 text-sm text-slate-200">
+              <button type="button" onClick={() => setAudioFix(!audioFix)} className="rounded-lg border border-white/20 px-3 py-2 hover:bg-white/10">
                 {audioFix ? 'Dùng chế độ phát thường' : 'Khắc phục âm thanh'}
               </button>
             </div>
@@ -180,7 +178,7 @@ export default function Detail() {
         <section className="space-y-4">
           {/* Season Selector */}
           <div>
-            <h2 className="text-lg font-bold text-white mb-3">Mùa</h2>
+            <h2 className="mb-3 border-l-4 border-purple-400 pl-3 text-xl font-bold text-white">Mùa</h2>
             <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
               {seasons.map((s) => (
                 <button
@@ -188,8 +186,8 @@ export default function Detail() {
                   onClick={() => setSeason(s)}
                   className={`flex-shrink-0 px-4 py-2 rounded-lg font-medium transition-all ${
                     s === activeSeason
-                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg shadow-purple-500/50'
-                      : 'bg-slate-800/50 text-purple-200/70 hover:text-purple-200 border border-purple-500/20 hover:border-purple-500/50'
+                      ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white'
+                      : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   Mùa {s}
@@ -200,7 +198,7 @@ export default function Detail() {
 
           {/* Episode List */}
           <div>
-            <h3 className="text-sm font-semibold text-purple-300/60 mb-3">
+            <h3 className="mb-3 text-sm font-semibold text-slate-400">
               {videos.filter((v) => v.season === activeSeason).length} tập
             </h3>
             <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
@@ -213,8 +211,8 @@ export default function Detail() {
                     onClick={() => setParams({ v: v.id })}
                     className={`aspect-square rounded-lg border-2 font-semibold text-sm flex items-center justify-center transition-all group relative ${
                       v.id === videoId
-                        ? 'border-purple-500 bg-gradient-to-br from-purple-500/40 to-pink-500/40 text-white shadow-lg shadow-purple-500/50'
-                        : 'border-purple-500/20 bg-slate-800/50 text-purple-200/60 hover:border-purple-500/50 hover:text-purple-200'
+                        ? 'border-purple-400 bg-purple-500/15 text-purple-300'
+                        : 'border-white/10 bg-white/5 text-slate-300 hover:border-purple-400/50 hover:text-white'
                     }`}
                   >
                     {v.episode}
@@ -228,11 +226,11 @@ export default function Detail() {
 
           {/* Episode Navigation */}
           {(prevEpisode || nextEpisode) && (
-            <div className="flex gap-2 justify-between pt-4 border-t border-purple-500/20">
+            <div className="flex justify-between gap-2 border-t border-white/10 pt-4">
               {prevEpisode ? (
                 <button
                   onClick={() => setParams({ v: prevEpisode.id })}
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800/50 hover:bg-slate-800 text-purple-200 hover:text-purple-100 transition-all border border-purple-500/20 hover:border-purple-500/50"
+                  className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-slate-200 hover:bg-white/10"
                 >
                   <ChevronLeft size={18} />
                   <span className="hidden sm:inline">Tập trước</span>
@@ -243,7 +241,7 @@ export default function Detail() {
               {nextEpisode && (
                 <button
                   onClick={() => setParams({ v: nextEpisode.id })}
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:shadow-lg hover:shadow-purple-500/50 text-white transition-all"
+                  className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-2 font-medium text-white hover:from-purple-700 hover:to-pink-700"
                 >
                   <span className="hidden sm:inline">Tập tiếp</span>
                   <ChevronRight size={18} />
@@ -256,7 +254,10 @@ export default function Detail() {
 
       {/* Streams Section */}
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-white">Nguồn phát</h2>
+        <div>
+          <h2 className="border-l-4 border-purple-400 pl-3 text-xl font-bold text-white">Nguồn phát</h2>
+          <p className="mt-2 pl-4 text-sm text-slate-400">Chọn nguồn để bắt đầu xem</p>
+        </div>
 
         {streams.loading && (
           <div className="flex items-center justify-center py-8">
@@ -280,11 +281,11 @@ export default function Detail() {
         )}
 
         {!streams.loading && !streams.error && streams.data && streams.data.length > 0 && (
-          <div className="grid gap-3">
+          <div className="grid grid-cols-1 gap-3">
             {streams.data.map((s, i) => (
               <button
                 key={i}
-                className="text-left rounded-lg border border-purple-500/20 hover:border-purple-500/60 bg-slate-800/30 hover:bg-slate-800/60 p-4 transition-all group"
+                className="group min-w-0 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left transition-colors hover:border-purple-400/40 hover:bg-white/[0.06]"
                 onClick={() => {
                   setAudioFix(false)
                   setChosen({
@@ -295,18 +296,18 @@ export default function Detail() {
                 }}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex-1">
-                    <p className="font-medium text-white group-hover:text-purple-300 transition-colors line-clamp-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="line-clamp-2 font-medium text-white transition-colors [overflow-wrap:anywhere] group-hover:text-purple-300">
                       {s.title ?? s.description ?? s.name}
                     </p>
-                    <p className="text-xs text-purple-300/60 mt-2">
+                    <p className="mt-2 text-xs text-slate-400">
                       🔗 {s.addon}
                       {s.infoHash && ' • 🧲 Torrent'}
                     </p>
                   </div>
                   <Play
                     size={20}
-                    className="text-purple-500 group-hover:text-pink-500 opacity-0 group-hover:opacity-100 transition-all flex-shrink-0"
+                    className="shrink-0 text-purple-300 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
                   />
                 </div>
               </button>

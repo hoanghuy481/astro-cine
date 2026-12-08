@@ -33,17 +33,22 @@ export default function History() {
   }
 
   return (
-    <div className="max-w-3xl">
-      <section className="mb-6 rounded-lg border border-purple-500/20 bg-slate-800/50 p-4">
-        <h2 className="font-semibold text-purple-100">Bộ nhớ phim</h2>
-        <p className="mt-1 text-sm text-purple-200/70">Xóa dữ liệu phim đã tải, không ảnh hưởng lịch sử xem.</p>
-        <button type="button" disabled={clearing} onClick={clearCache} className="mt-3 rounded border border-purple-500/50 px-3 py-2 text-sm text-purple-100 hover:bg-purple-500/20 disabled:opacity-50">
+    <div className="mx-auto max-w-4xl">
+      <div className="mb-8">
+        <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-purple-300">Astro Cine</p>
+        <h1 className="text-3xl font-bold text-white">Lịch sử xem</h1>
+        <p className="mt-2 text-sm text-slate-400">Tiếp tục những bộ phim bạn đang theo dõi.</p>
+      </div>
+      <section className="mb-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <h2 className="font-semibold text-white">Bộ nhớ phim</h2>
+        <p className="mt-1 text-sm text-slate-400">Xóa dữ liệu phim đã tải, không ảnh hưởng lịch sử xem.</p>
+        <button type="button" disabled={clearing} onClick={clearCache} className="mt-4 rounded-lg border border-white/20 px-4 py-2 text-sm text-slate-200 hover:bg-white/10 disabled:opacity-50">
           {clearing ? 'Đang xóa…' : 'Xóa cache phim'}
         </button>
-        {cacheMessage && <p role="status" className="mt-2 text-sm text-purple-200">{cacheMessage}</p>}
+        {cacheMessage && <p role="status" className="mt-2 text-sm text-slate-300">{cacheMessage}</p>}
       </section>
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Lịch sử xem</h1>
+        <h2 className="border-l-4 border-purple-400 pl-3 text-xl font-bold text-white">Đã xem gần đây</h2>
         <button className="text-sm text-mute hover:text-red-400" onClick={clear}>
           Xóa tất cả
         </button>

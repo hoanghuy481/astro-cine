@@ -7,12 +7,23 @@
   --color-line: #2f3441;
   --color-paper: #ebe7df;
   --color-mute: #9097a6;
-  --color-lamp: #f0b44c;
+  --color-lamp: #c084fc;
 }
 
 body {
-  background: var(--color-ink);
+  background: #0b0c12;
   color: var(--color-paper);
+}
+
+.featured-shade {
+  background: linear-gradient(90deg, rgba(11, 12, 18, .97) 0%, rgba(11, 12, 18, .7) 48%, rgba(11, 12, 18, .15) 100%),
+    linear-gradient(0deg, rgba(11, 12, 18, .8), transparent 65%);
+}
+
+@media (max-width: 640px) {
+  .featured-shade {
+    background: linear-gradient(0deg, rgba(11, 12, 18, .98), rgba(11, 12, 18, .3));
+  }
 }
 
 :focus-visible {
